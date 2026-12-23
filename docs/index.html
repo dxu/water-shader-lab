@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Shallow water · A shader breakdown by wobsobby</title>
+  <meta name="theme-color" content="#062622">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+  <main>
+    <canvas tabindex="0" aria-label="Forest pond. Drag to orbit, scroll or pinch to zoom, tap to splash or drag the ball. Arrow keys orbit. Space splashes."></canvas>
+    <div id="status" role="status">Loading the pond</div>
+    <div id="interface">
+      <header>
+        <div id="caption" aria-live="polite" aria-atomic="true">
+          <div class="heading">
+            <svg id="mark" aria-hidden="true" viewBox="0 0 40 36">
+              <g stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round">
+                <path d="M2 13q8-6 18 0t18 0M2 21q8-6 18 0t18 0M2 29q8-6 18 0t18 0"/>
+                <path d="M15 7a8 8 0 0 1 15 3" stroke="#ffd393"/>
+              </g>
+            </svg>
+            <h1>Shallow water</h1>
+          </div>
+          <p id="description">Drag to orbit · Tap to splash · Drag the ball</p>
+        </div>
+        <button type="button" id="play">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path id="play-icon" d="M5 2.8Q5 1 7 2L18 9Q19 10 18 11L7 18Q5 19 5 17Z"/></svg>
+          <span>Play breakdown</span>
+        </button>
+      </header>
+      <aside aria-label="Water layers">
+        <div id="panel-head">
+          <button id="expand" aria-expanded="false" aria-controls="layers">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+            Layers
+            <svg id="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <button id="all">Hide all</button>
+        </div>
+        <div id="layers" inert><div id="rows"></div></div>
+      </aside>
+      <footer>
+        <a href="https://x.com/wobsobby" target="_blank" rel="noopener noreferrer" aria-label="wobbosbby">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l8.2-9.4L2.8 2h6.5l4.4 6.7L18.9 2ZM17.8 20h1.7L8.4 4H6.6l11.2 16Z"/></svg>
+          <span>wobbosbby</span>
+        </a>
+        <nav aria-label="Camera views">
+          <button aria-pressed="true">Shoreline</button>
+          <button aria-pressed="false">Orbit</button>
+          <button aria-pressed="false">Overhead</button>
+        </nav>
+        <a href="https://github.com/dxu/water-shader-lab" target="_blank" rel="noopener noreferrer" aria-label="Source on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-3 18"/></svg>
+          <span>Source</span>
+        </a>
+      </footer>
+    </div>
+  </main>
+  <script type="module">
+    import('./main.mjs').catch(error=>{
+      document.querySelector('#status').textContent='The pond needs WebGL 2 and a local or hosted web server. Please check your browser and reload.';
+      document.querySelector('#status').classList.add('failed');
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
