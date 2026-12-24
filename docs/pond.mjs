@@ -246,6 +246,7 @@ uniform float bedLayer,depthLayer,reflectionLayer,fresnelLayer,waveLayer,refract
 const float ballRadius=${ballRadius};
 uniform float clock;
 uniform mat4 invertVP,mirrorVP,viewProj;
+// Random numbers from "Hash without Sine" by David Hoskins (vendor/HASH-LICENSE.txt).
 vec2 hash(vec2 p){
  vec3 q=fract(p.xyx*vec3(.1031,.11369,.13787));q+=dot(q,q.yzx+19.19);
  return fract((q.xx+q.yz)*q.zy);
