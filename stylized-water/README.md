@@ -2,7 +2,7 @@
 
 [![One pond cut into nine stripes, each drawn in a different style](cover.jpg)](https://dxu.github.io/wobble-fx/stylized-water/)
 
-**[Open the demo](https://dxu.github.io/wobble-fx/stylized-water/)**
+**[Open the demo](https://dxu.github.io/wobble-fx/stylized-water/)** or [watch the video](https://x.com/wobsobby/status/2136602682790215971).
 
 This interactive Three.js pond has nine looks: realistic, cel-shaded, ukiyo-e (Japanese woodblock prints), pixelated, bioluminescent, synthwave, lava, ice and swamp. They all run one water shader and one wave simulation. A look is only a list of settings. It builds on [realistic-water](https://github.com/dxu/wobble-fx/tree/main/realistic-water), which adds up the realistic pond one effect at a time.
 
