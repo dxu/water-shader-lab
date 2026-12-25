@@ -50,7 +50,7 @@ GitHub Pages serves the [docs](docs/) directory from `main`. All model files, te
 
 ## Credits
 
-The example bundles [Three.js and its addons](docs/vendor/THREE-LICENSE.txt). The scanned models were simplified ahead of time with [meshoptimizer](https://github.com/zeux/meshoptimizer). The water shader's random numbers come from [Hash without Sine](https://www.shadertoy.com/view/4djSRW) by David Hoskins ([MIT](docs/vendor/HASH-LICENSE.txt)).
+The example bundles [Three.js and its addons](docs/vendor/THREE-LICENSE.txt). The scanned models were simplified ahead of time with [meshoptimizer](https://github.com/zeux/meshoptimizer). The water shader's random numbers come from [Hash without Sine](https://www.shadertoy.com/view/4djSRW) by David Hoskins ([MIT](docs/vendor/HASH-LICENSE.txt)). The layers, arrow and source icons are from [Feather](https://feathericons.com/) by Cole Bemis ([MIT](docs/vendor/FEATHER-LICENSE.txt)).
 
 The forest lighting is [Mossy Forest by Greg Zaal](https://polyhaven.com/a/mossy_forest). Close trees use parts of [Fir Tree 01](https://polyhaven.com/a/fir_tree_01), [Bark Brown 02](https://polyhaven.com/a/bark_brown_02) and an [Island Tree 01](https://polyhaven.com/a/island_tree_01) leaf atlas. The remaining [Poly Haven](https://polyhaven.com/) terrain, foliage and stone scans are named by asset ID in `docs/assets/`. The striped ball is drawn at runtime.
 
