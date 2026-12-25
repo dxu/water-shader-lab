@@ -1,4 +1,4 @@
-# Serves each lab's docs folder at https://dxu.github.io/wobble-labs/<lab>/.
+# Serves each lab's docs folder at https://dxu.github.io/wobble-fx/<lab>/.
 name: Publish the demos
 on:
   push:

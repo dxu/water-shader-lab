@@ -1,8 +1,8 @@
 # Realistic water
 
-[![An orange and white ball floats in a forest pond next to a splash](cover.jpg)](https://dxu.github.io/wobble-labs/realistic-water/)
+[![An orange and white ball floats in a forest pond next to a splash](cover.jpg)](https://dxu.github.io/wobble-fx/realistic-water/)
 
-**[Open the demo](https://dxu.github.io/wobble-labs/realistic-water/)** or [watch the video](https://x.com/wobsobby/status/2135856472932368562).
+**[Open the demo](https://dxu.github.io/wobble-fx/realistic-water/)** or [watch the video](https://x.com/wobsobby/status/2135856472932368562).
 
 This interactive Three.js pond starts as a flat blue surface and becomes realistic water, one effect at a time. Every effect has a switch, so you can see what it adds.
 
@@ -30,7 +30,7 @@ Fresnel affects reflections. Absorption, refraction and caustics affect the view
 
 The pond uses a 481 × 481 grid of water heights. A splash pushes some cells down and lifts their neighbors. Each cell keeps moving according to its previous velocity and the height difference with its eight neighbors. The simulation takes two wave steps per tick at 60 ticks per second.
 
-On supported hardware, Three.js runs the wave calculation on the GPU. JavaScript updates a matching grid around the pond so the ball and spray can sample the water height without waiting for a GPU readback. To run the full simulation in JavaScript, open [the CPU version](https://dxu.github.io/wobble-labs/realistic-water/?solver=cpu) or append `?solver=cpu` locally.
+On supported hardware, Three.js runs the wave calculation on the GPU. JavaScript updates a matching grid around the pond so the ball and spray can sample the water height without waiting for a GPU readback. To run the full simulation in JavaScript, open [the CPU version](https://dxu.github.io/wobble-fx/realistic-water/?solver=cpu) or append `?solver=cpu` locally.
 
 ## Where to start in the code
 
