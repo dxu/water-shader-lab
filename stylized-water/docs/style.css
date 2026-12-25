@@ -1,0 +1,204 @@
+:root {
+  color-scheme: dark;
+  --edge: clamp(20px, 2.7vw, 44px);
+  --side: max(var(--edge), env(safe-area-inset-right));
+  --top: max(var(--edge), env(safe-area-inset-top));
+  --bottom: max(22px, env(safe-area-inset-bottom));
+  --paper: #f6faf3;
+  --mint: #a1efd6;
+  --ink: #08241f;
+  --panel: rgba(4, 26, 24, .94);
+  --rule: #d5ffeb32;
+  --hit: 44px;
+  --row: clamp(35px, 5.2dvh, 46px);
+  /* Height of the footer below the look buttons, with a gap. */
+  --foot: 64px;
+  --quick: .16s;
+  --open: .26s cubic-bezier(.22,.8,.24,1);
+}
+* { box-sizing: border-box }
+body, main, canvas { margin: 0; width: 100%; height: 100dvh; overflow: hidden }
+body { background: var(--ink); color: var(--paper); font: 500 15px/1.35 "Helvetica Neue", Arial, sans-serif }
+canvas { display: block; touch-action: none; cursor: move; outline-offset: -4px }
+button, a, label { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button, a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hit); gap: 9px; background: none; font: inherit; color: inherit; text-decoration: none; border: 0; border-radius: 40px; padding: 0 12px; transition: color var(--quick), background var(--quick), transform var(--quick) }
+button:active, a:active { transform: scale(.97) }
+:focus-visible, label:has(:focus-visible) { outline: 3px solid #ffe5a3; outline-offset: 2px }
+svg { width: 18px; height: 18px; flex: none }
+svg:not([fill]) { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+#status { position: absolute; inset: 0; padding: 28px; display: grid; place-content: center; text-align: center; color: #def3e9 }
+#status:not(.failed)::before { content: ''; width: 26px; height: 26px; margin: 0 auto 18px; border-radius: 50%; border: 2px solid var(--rule); border-top-color: var(--mint); animation: spin .9s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+#interface, #status[hidden] { display: none }
+.ready #interface { display: block; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 600px 275px at left top, #021311dd, transparent), linear-gradient(transparent calc(100% - 145px), #02120ed9); user-select: none }
+#interface :is(button, a, aside, nav) { pointer-events: auto }
+header { position: absolute; top: var(--top); left: max(var(--edge), env(safe-area-inset-left)); right: 348px; text-shadow: 0 1px 9px #00100fcc }
+.heading { display: flex; gap: 12px; align-items: center }
+#mark { width: 39px; height: 36px; color: var(--mint) }
+h1 { margin: 0; font-size: clamp(32px, 2.7vw, 44px); line-height: 1.12; letter-spacing: -.048em; font-weight: 600 }
+#description { margin: 8px 0 18px; font-size: 15px; letter-spacing: -.01em; text-wrap: balance; line-height: 1.4 }
+#play { background: var(--paper); color: var(--ink); padding: 0 19px; font-weight: 600; font-size: 14px; letter-spacing: -.012em; box-shadow: 0 2px 8px #011c1829 }
+#play svg { fill: currentColor; stroke: none; width: 15px }
+#play-icon { fill-rule: evenodd }
+aside, nav { background: var(--panel); border: 1px solid var(--rule); border-radius: 40px }
+aside { position: absolute; top: var(--top); right: var(--side); width: 137px; overflow: hidden; transition: width var(--open), border-radius var(--open) }
+aside.open { width: 300px; border-radius: 21px }
+#panel-head { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px }
+#expand { padding: 0 10px; gap: 9px; font-size: 16px; font-weight: 600; letter-spacing: -.02em }
+#expand svg:first-child { width: 20px; height: 20px }
+#chevron { width: 15px; color: #d7e6df; transition: transform var(--open) }
+.open #chevron { transform: rotate(180deg) }
+#all { display: none; font-size: 13px; color: var(--mint); white-space: nowrap; padding-inline: 13px }
+.open #all { display: flex }
+#layers { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--open), opacity var(--quick); width: 298px }
+.open #layers { grid-template-rows: 1fr; opacity: 1 }
+#sheet { display: flex; flex-direction: column; min-height: 0; overflow: hidden }
+#rows, #settings { overflow-y: auto; min-height: 0; max-height: calc(100dvh - var(--top) - var(--bottom) - var(--foot) - 116px); overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--mint) transparent }
+#tabs { display: flex; gap: 2px; margin: 2px 14px 10px; padding: 3px; border-radius: 30px; background: #d5ffeb17; flex: none }
+#tabs button { flex: 1; min-height: 34px; font-size: 14px }
+#tabs [aria-selected=true] { background: var(--mint); color: var(--ink); font-weight: 600 }
+[hidden] { display: none !important }
+#settings { padding: 0 16px 12px }
+#settings h2, summary { margin: 4px 2px 8px; font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: var(--mint) }
+details { border-top: 1px solid var(--rule) }
+section + details { margin-top: 12px }
+summary { display: flex; align-items: center; justify-content: space-between; min-height: 42px; margin: 0 2px; color: var(--paper); font-weight: 500; cursor: pointer; list-style: none; touch-action: manipulation }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ''; width: 7px; height: 7px; margin-right: 4px; border: solid #d7e6df; border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); transition: transform var(--quick) }
+details[open] summary::after { transform: translateY(1px) rotate(225deg) }
+details[open] { padding-bottom: 8px }
+.setting { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; margin: 0; padding: 3px 2px 5px; min-height: 0; font-size: 14px; color: #b6c9c5 }
+.setting output { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--mint) }
+.setting input { grid-column: 1/-1; width: 100%; margin: 0; padding: 0; border-radius: 0 }
+.setting input[type=range] { height: 24px; background: linear-gradient(to right, var(--mint) var(--fill), #5b7d78 var(--fill)) center / 100% 3px no-repeat }
+#settings section .setting { grid-template-columns: 116px 1fr 38px; align-items: center; padding: 0 2px; min-height: 31px }
+#settings section .setting output { grid-column: 3; text-align: right }
+#settings section .setting input { grid-column: 2; grid-row: 1 }
+#settings section .setting input[type=color] { grid-column: 2/-1; height: 20px }
+#settings section .setting:has([type=color]) output { display: none }
+#settings section h2:not(:first-child) { margin-top: 12px }
+@media (pointer: coarse) { #settings section .setting { min-height: 40px } }
+.setting input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--paper) }
+.setting input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--paper) }
+.setting input[type=color] { height: 26px; margin: 5px 0 4px; border: 1px solid #d5ffeb66; border-radius: 8px; overflow: hidden; background: none }
+.setting input::-webkit-color-swatch-wrapper { padding: 0 }
+.setting input::-webkit-color-swatch { border: 0 }
+.setting input::-moz-color-swatch { border: 0 }
+#looks { position: absolute; bottom: calc(var(--bottom) + var(--foot)); left: 50%; transform: translateX(-50%); display: flex; max-width: calc(100% - 2*var(--edge)); padding: 5px; overflow-x: auto; overscroll-behavior: contain; scrollbar-width: none; pointer-events: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 24px }
+#looks button { flex: none; flex-direction: column; gap: 7px; min-width: 62px; padding: 8px 6px; border-radius: 18px; font-size: 12px; line-height: 1; white-space: nowrap; color: #b6c9c5 }
+/* Each button borrows its look's colors: a line of light between two depths. */
+#looks button::before { content: ''; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--swatch-0) 42%, var(--swatch-1) 0 58%, var(--swatch-2) 0); box-shadow: 0 0 0 1px #ffffff59 }
+#looks button[aria-pressed=true] { color: var(--paper) }
+#looks button[aria-pressed=true]::before { box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--mint) }
+#rows::after { content: ''; display: block; height: 9px }
+#rows label { display: flex; margin: 0 7px; padding: 0 11px; gap: 13px; min-height: var(--row); align-items: center; border-radius: 10px; font-size: 15px; letter-spacing: -.012em; transition: color var(--quick), background var(--quick) }
+#rows label svg { width: 21px; height: 21px; color: var(--mint); stroke-width: 1.55 }
+#rows label:has(input:not(:checked)), #rows label:has(input:not(:checked)) svg { color: #b6c9c5 }
+label.current { background: #a6f6d623 }
+input { appearance: none; outline: none !important }
+#rows input { margin: 0 0 0 auto; border-radius: 20px; background: #496663; width: 32px; height: 19px; padding: 3px; transition: background var(--quick); cursor: inherit }
+#rows input::before { content: ''; display: block; height: 13px; width: 13px; border-radius: 50%; background: var(--paper); transition: transform var(--quick), background var(--quick) }
+#rows input:checked { background: var(--mint) }
+#rows input:checked::before { background: var(--ink); transform: translateX(13px) }
+footer { position: absolute; bottom: var(--bottom); left: max(var(--edge),env(safe-area-inset-left)); right: var(--side); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center }
+footer a { justify-self: start; font-size: 14px; padding-inline: 0; font-weight: 500; text-shadow: 0 1px 3px #011b1a }
+footer a:last-child { justify-self: end }
+footer a:first-child svg { width: 15px }
+nav { display: flex; padding: 4px; gap: 2px; font-size: 14px }
+nav button { padding: 0 17px }
+nav button[aria-pressed=true] { background: var(--paper); color: var(--ink) }
+@media (hover: hover) {
+  #play:hover { background: var(--mint) }
+  nav button:not([aria-pressed=true]):hover, #tabs button:not([aria-selected=true]):hover, #looks button:hover, #rows label:hover { background: #d5ffeb1c }
+  .setting input:hover, summary:hover { filter: brightness(1.18) }
+  a:hover, #expand:hover { color: var(--mint) }
+  #all:hover { color: white; text-decoration: underline }
+}
+@media (pointer: coarse) {
+  :root { --row: 46px }
+  #tabs button { min-height: 40px }
+  .setting input[type=range] { height: 38px }
+  .setting input::-webkit-slider-thumb { width: 18px; height: 18px }
+}
+@media (max-width: 800px), (max-height: 560px) {
+  :root { --edge: 16px; --bottom: max(13px,env(safe-area-inset-bottom)) }
+  header { right: calc(var(--side) + 142px) }
+  .heading { min-height: 48px; gap: 8px }
+  h1 { font-size: 26px }
+  #mark { width: 30px; height: 29px }
+  #description { font-size: 14px; margin: 2px 0 13px; max-width: 310px }
+  aside { z-index: 1 }
+  nav button { padding: 0 11px; font-size: 13px }
+}
+@media (min-width: 666px) and (max-width: 1340px) {
+  /* Center the look buttons in the space beside the open panel. */
+  #looks { transition: left var(--open) }
+  main:has(aside.open) #looks { left: calc((100% - 300px - var(--side))/2); max-width: calc(100% - 300px - var(--side) - 2*var(--edge)) }
+}
+@media (max-width: 665px) {
+  footer { bottom: var(--bottom); display: flex; justify-content: space-between; flex-wrap: wrap; row-gap: 6px }
+  nav { order: -1; margin: 0 calc((100% - 282px)/2); width: 282px }
+  nav button { flex: 1; padding: 0 6px }
+  :root { --foot: 108px }
+  header { right: var(--side) }
+  .heading { margin-right: 137px }
+  h1 { font-size: 24px }
+  #description { margin-top: 7px }
+  footer a { font-size: 13px }
+  .ready #interface { background: linear-gradient(#041a18db, transparent 210px), linear-gradient(transparent calc(100% - 168px), #02120ec9) }
+}
+@media (max-width: 386px) {
+  #mark { display: none }
+  h1 { font-size: 23px }
+}
+@media (max-height: 480px) {
+  #description { margin: 0 0 6px }
+  :root { --foot: 54px }
+  main:has(aside.open) #looks { left: var(--edge); transform: none; max-width: calc(100% - 300px - 3*var(--edge)) }
+  #looks button { gap: 4px; padding-block: 5px }
+  #looks button::before { width: 26px; height: 26px }
+  footer { flex-wrap: nowrap; gap: 0; display: flex; justify-content: space-between }
+  nav { order: initial; margin: 0; width: auto }
+  footer a { min-width: 44px }
+  footer a span { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
+label:has(input:disabled) { color: #9eafac; cursor: help }
+label:has(input:disabled) svg { color: #8caaa5 }
+#rows input:disabled { background: #48605b; cursor: help }
+#rows input:checked:disabled::before { background: #a5bdb4 }
+@media (max-width: 665px) and (min-height: 481px) {
+  /* Keep the ball and both camera axes clear while changing layers. */
+  aside, aside.open { display: contents }
+  #panel-head { display: contents }
+  #expand {
+    position: absolute; right: var(--side); top: var(--top);
+    background: var(--panel); border: 1px solid var(--rule); padding: 0 13px;
+    height: 48px; font-size: 15px;
+  }
+  #layers {
+    position: absolute; width: auto; bottom: var(--bottom); left: var(--edge); right: var(--side);
+    opacity: 0; transform: translateY(12px); background: var(--panel); border-radius: 20px;
+    pointer-events: none; transition: opacity var(--quick), transform var(--open);
+  }
+  aside.open #layers { opacity: 1; transform: none; pointer-events: auto }
+  #tabs { margin: 10px 12px 6px }
+  #rows, #settings { max-height: min(28dvh,220px) }
+  #rows { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0 7px 7px }
+  #rows::after, #rows label svg { display: none }
+  #rows label { margin: 0; min-height: 44px; padding: 0 9px; gap: 4px; font-size: 14px }
+  #rows input { flex: none }
+  #all { min-height: 44px; padding: 0 9px; font-size: 14px; justify-content: start }
+  main:has(aside.open) footer { visibility: hidden }
+  main:has(aside.open) #looks { bottom: calc(var(--bottom) + min(28dvh,220px) + 72px) }
+}
+@media (max-width: 665px) and (min-height: 481px) and (max-height: 700px) {
+  main:has(aside.open) #looks { display: none }
+}
+@media (max-width: 364px) {
+  :root { --edge: 10px }
+  #rows label { font-size: 13px; padding: 0 5px }
+  #expand { font-size: 14px; gap: 6px }
+}
