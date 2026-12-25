@@ -1,0 +1,31 @@
+# Serves each lab's docs folder at https://dxu.github.io/wobble-labs/<lab>/.
+name: Publish the demos
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Collect the demos
+        run: |
+          mkdir site
+          cp index.html site/
+          for demo in */docs; do cp -R "$demo" "site/${demo%/docs}"; done
+          du -sh site site/*/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
